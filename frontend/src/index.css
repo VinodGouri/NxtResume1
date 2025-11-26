@@ -1,0 +1,234 @@
+/* Global variables */
+:root{
+  --bg: #f7f8fb;
+  --panel: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-600: #1d4ed8;
+  --border: #e6e9ef;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+  --radius: 12px;
+  --max-width: 1100px;
+  --print-margin: 18mm;
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Reset / base */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: var(--font);
+  background:var(--bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  padding:28px;
+}
+
+/* Layout container */
+.app{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:20px;
+}
+
+/* Header */
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:6px;
+}
+.brand{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+.logo{
+  width:44px;
+  height:44px;
+  border-radius:8px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-600));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:700;
+  box-shadow: var(--shadow);
+}
+.title{
+  font-size:18px;
+  font-weight:700;
+}
+.subtitle{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* Main grid: form + preview */
+.main-grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:20px;
+}
+
+/* Responsive: side-by-side on wide screens */
+@media(min-width:1000px){
+  .main-grid{ grid-template-columns: 520px 1fr; align-items:start; }
+}
+
+/* Panel common */
+.panel{
+  background:var(--panel);
+  border-radius:var(--radius);
+  padding:18px;
+  border:1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* Form styles */
+.form .row{
+  display:flex;
+  gap:12px;
+  margin-bottom:12px;
+}
+.input, .textarea, .select {
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:white;
+  font-size:14px;
+  outline:none;
+}
+.input:focus, .textarea:focus, .select:focus {
+  border-color: var(--accent-600);
+  box-shadow: 0 4px 18px rgba(37,99,235,0.12);
+}
+
+/* textarea */
+.textarea{
+  min-height:92px;
+  resize:vertical;
+}
+
+/* label */
+.field-label{
+  display:block;
+  margin-bottom:8px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* small helper text */
+.helper{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+/* Buttons */
+.row-actions{
+  display:flex;
+  gap:10px;
+  margin-top:8px;
+}
+.btn{
+  padding:10px 14px;
+  border-radius:8px;
+  border: none;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+}
+.btn-primary{
+  background:var(--accent);
+  color:white;
+  box-shadow: 0 6px 16px rgba(37,99,235,0.12);
+}
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--border);
+  color:#111827;
+}
+
+/* Preview styles */
+.preview-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+.resume-card{
+  padding:18px;
+  border-radius:10px;
+  border:1px solid #eef2ff;
+  background: linear-gradient(180deg,#fff,#fbfdff);
+}
+.name{
+  font-size:20px;
+  font-weight:800;
+  letter-spacing: -0.2px;
+}
+.contact{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:6px;
+}
+.section{
+  margin-top:14px;
+}
+.section h4{
+  margin:0 0 8px 0;
+  font-size:13px;
+  color:#0f172a;
+  font-weight:700;
+}
+.skill-list{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.skill-pill{
+  background:#f3f4f6;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:13px;
+  color:#111827;
+  border:1px solid #e6edf6;
+}
+
+/* Experience list */
+.exp-item{ margin-bottom:10px; }
+.exp-role{ font-weight:700; font-size:14px; }
+.exp-company{ font-size:13px; color:var(--muted); margin-left:8px; }
+.exp-bullets{ margin:6px 0 0 16px; }
+
+/* Small footer note */
+.footer-note{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:10px;
+}
+
+/* Print styles (for react-to-print) */
+@media print{
+  body { background:white; padding:0; }
+  .app, .panel { box-shadow:none; border:none; background:white; }
+  .main-grid { grid-template-columns: 1fr; gap:0; }
+  .panel { padding:8px; }
+  @page { size: A4; margin: var(--print-margin); }
+}
+
+/* Accessibility tweaks */
+:focus { outline: 3px solid rgba(37,99,235,0.12); outline-offset: 2px; }
+
+/* Tiny helpers */
+.hr { height:1px; background:var(--border); margin:12px 0; border-radius:2px; }
+.center { display:flex; align-items:center; justify-content:center; }
